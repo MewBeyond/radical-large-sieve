@@ -1,0 +1,396 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=26mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={A large sieve for denominators of small radical},
+ pdfauthor={GPT-6.3 Astra and Gemini 4 Neon}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{\texttt{TruncatedVojtaMovingTargets}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A large sieve for denominators of small radical\par}
+\medskip
+{\normalsize GPT-6.3 Astra and Gemini 4 Neon\par}
+\smallskip
+{\small December 2026\par}
+\end{center}
+\begin{abstract}
+Assuming the rational-point case of Vojta's conjecture with counting truncated at one,
+we bound the large sieve constant for denominators $b\le B$ with $\rad b\le R$ by
+$O_\eps(N+B^{1+\eps}R)$. A dyadic change of lattice coordinates turns a cluster
+of fractions into small linear forms evaluated at a single primitive pair.
+Varying the forms independently controls the exceptional set in Vojta's inequality.
+Consequences include Zhao's conjecture for every power and the positive half
+of the classification for polynomial moduli in one variable.
+\end{abstract}
+
+\section{Results and Diophantine input}
+Write $\rad b=\prod_{p\mid b}p$ for $b\ge1$, with $p$ prime, and $e(w)=\exp(2\pi i w)$.
+Given $M\in\Z$, $N\in\Z_{\ge1}$ and complex $z_{M+1},\ldots,z_{M+N}$, put
+\[
+ Z_M(w)=\sum_{n=M+1}^{M+N}z_n e(nw),\qquad
+ E=\sum_{n=M+1}^{M+N}|z_n|^2,\qquad
+ T(b)=\sum_{\substack{1\le a\le b\\(a,b)=1}}|Z_M(a/b)|^2 .
+\]
+Throughout, $\eps>0$ is fixed. The hypothesis in the next four statements is the
+classical $1$-truncated Vojta conjecture \cite[Conjecture~2.3]{V98} (see also \cite{V87}) for the products of projective lines
+in \S\ref{sec:geometry} over $\Q$, with degree bound $r=1$ and $S=\{\infty\}$.
+
+\begin{theorem}[Radical large sieve]\label{th:rad}
+Under this hypothesis, uniformly for real $B\ge2$, $R\ge1$ and all $M,N,z$ as above,
+\begin{equation}\label{eq:main}
+ \sum_{\substack{1\le b\le B\\\rad b\le R}} T(b)
+ \ll_\eps (N+B^{1+\eps}R)E .
+\end{equation}
+In particular the coefficient of $N$ is independent of $B$ and $R$.
+\end{theorem}
+\begin{remark}[Effective version]
+Theorem~A of the preprint \cite{V} supplies the required inequality directly.
+Taking that theorem as input also makes the constants computable in principle
+for rational $\eps>0$. We give no numerical values and do not let $\eps$ decrease with $B$.
+\end{remark}
+
+\begin{corollary}[Zhao's conjecture]\label{cor:power}
+Under the same hypothesis, for each integer $h\ge1$ and real $Q\ge2$,
+\begin{equation}\label{eq:power}
+ \sum_{1\le q\le Q}\ \sum_{\substack{1\le a\le q^h\\(a,q)=1}}
+ \left|\sum_{n=M+1}^{M+N}z_n e(na/q^h)\right|^2
+ \ll_{h,\eps}(N+Q^{h+1+\eps})E .
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[$h$-full moduli]\label{cor:full}
+Under the same hypothesis, for each integer $h\ge1$,
+\[
+ \sum_{\substack{1\le b\le B\\p\mid b\,\Rightarrow\,p^h\mid b}}T(b)
+ \ll_\eps (N+B^{1+1/h+\eps})E .
+\]
+This includes $b=1$. For powerful moduli ($h=2$) the second term is $B^{3/2+\eps}$.
+\end{corollary}
+
+For $f\in\Z[X]$ of degree $h\ge2$ with positive leading coefficient, follow
+\cite[(1.2)]{BCLZ} and set
+\[
+ \Delta_f(Q,N)=\sup_{M\in\Z,\,E>0}
+ \frac{1}{E}\sum_{\substack{1\le q\le Q\\ f(q)\ge1}} T(f(q)),\qquad
+ \cE_h=\{c(X-\xi)^h:c,\xi\in\Q,\ c\ne0\}.
+\]
+Here the supremum varies the coefficients as well. We extend integer $Q$ to real
+$Q\ge2$ by taking its floor. Each input $q$ counts separately.
+
+\begin{corollary}[Polynomial moduli]\label{cor:poly}
+Under the same hypothesis, if $f\in\cE_h$ then
+$\Delta_f(Q,N)\ll_{f,\eps} N+Q^{h+1+\eps}$.
+Together with \cite[Corollary~2]{BCLZ}, this classifies precisely the polynomials
+satisfying the univariate Halupczok--Munsch bound.
+\end{corollary}
+
+
+\paragraph{Context.}
+For squares at $N=Q^3$, measure the excess by the exponent $\sigma$ in
+$\Delta_{X^2}(Q,N)\ll_\eps N Q^{\sigma+\eps}$.
+After Zhao \cite{Z} and Baier--Zhao \cite{BZ05,BZ08}, the estimate in \cite{BZ08}
+gives $1/2$. Baier \cite{Ba} obtains $1/3$ under Hooley's hypothesis $R^*$,
+and \cite[Theorem~5]{BCLZ} (see also \cite[Theorem~3(iii)]{BCLZ}) gives $2/5$ unconditionally.
+For each $\eta>0$, Baier--Lynch--Zhao \cite{BLZ} obtain
+\[
+ \Delta_{X^2}(Q,N)\gg Q^{\log 2/((1+\eta)\log\log Q)}(Q^3+N)
+\]
+for infinitely many $Q$ and suitable $N\asymp Q^3$.
+The exponent tends to zero, so the factor is absorbed by $Q^\eps$ in the
+$Q^3$ term at this scale. For higher powers see \cite{Kerr,Munsch},
+and for a function-field analogue see \cite{BBCL}.
+
+The univariate upper bound in \cite[(2.7)]{HM} is
+$(QN)^{o(1)}(Q^{h+1}+N)$ in the notation of \cite{BCLZ}.
+Indeed, on $[Q,2Q)$ the maximal multiplicity in \cite{HM} is at most $h$.
+Restricting the sum up to $2Q$ gives a dyadic bound, and conversely summing
+over dyadic blocks costs at most $O(\log(2Q))$, absorbed into $(QN)^{o(1)}$.
+Changing $M$ only changes a phase after reindexing.
+For $f\notin\cE_h$, \cite[Corollary~2]{BCLZ} gives
+$\Delta_f(Q,Q^{h+1})\gg_f Q^{1/2}Q^{h+1}$ for large integers $Q$.
+Only this negative direction uses that result.
+
+\subsection{The geometric input and its affine form}\label{sec:geometry}
+Fix an integer $m\ge4$. On $X=(\PP^1_{\Q})^{m+1}$ use coordinates
+$t=[x:y]$, $u_j=[s_j:t_j]$ for $1\le j\le m$. Put
+\[
+ D=\{t=0\}\cup\{t=\infty\}\cup\bigcup_{j=1}^m\{t=u_j\},
+ \qquad \mathcal L=\mathcal O(1,\ldots,1).
+\]
+We use the rational-point inequality
+$h_{K_X+D}\le N^{(1)}_{\{\infty\}}(D,\cdot)+m^{-1}h_{\mathcal L}+O_m(1)$
+off a proper closed subset. Here the counting function records a prime of contact once, regardless of its multiplicity. Write $H=\max(|x|,|y|)$ and $H_j=\max(|s_j|,|t_j|)$.
+
+\begin{lemma}\label{lem:affine}
+Either this instance of truncated Vojta or Theorem~A of \cite{V} implies the
+following statement, denoted by \TV.
+For every integer $m\ge4$ there exist $C\in\R$ and
+$0\ne G\in\Q[v,U_1,\ldots,U_m]$ such that for all primitive integer pairs
+$(x,y),(s_j,t_j)$ with $xy\ne0$, all $t_j\ne0$, all $x t_j-y s_j\ne0$ and
+$G(x/y,s_1/t_1,\ldots,s_m/t_m)\ne0$, one has
+\begin{equation}\label{eq:vojta}
+ (m-1/m)\log H \le
+ \log\rad\left|xy\prod_{j=1}^m(x t_j-y s_j)\right|
+ +(1+1/m)\sum_{j=1}^m\log H_j+C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \cite{V} take $K=\Q$, $S=S_0=\{\infty\}$, $r=1$ and rational precision $1/m$.
+The product is smooth and geometrically integral by its standard affine charts
+with common dense torus. The Segre embedding makes it projective, hence proper,
+and $\mathcal L$ very ample, hence big. Use the same product over $\Z$
+as proper model, with closed subscheme cut out by the multihomogeneous section
+$xy\prod_j(x t_j-y s_j)$. Its generic support is $D$.
+At a geometric point choose the same local coordinate for $t$ and each
+$u_j$ equal to it, using reciprocals at infinity. Subtract the coordinate of
+$t$ from each of those of the coincident $u_j$. These invertible changes
+make the diagonals distinct coordinate hyperplanes. At most one further
+component passes through the point, given by the coordinate of $t$ at $0$
+or $\infty$. Thus $D$ is reduced with geometric normal crossings.
+
+Write $L_i$ for the pullback of the hyperplane class of factor $i$, starting
+at $0$. Since $K_X=-2\sum_{i=0}^m L_i$ and each diagonal has class $L_0+L_j$,
+we get $K_X+D=m L_0-\sum_{j=1}^m L_j$. Present this class by
+$\mathcal O(m,0,\ldots,0)-\mathcal O(0,1,\ldots,1)$ and $\mathcal L$ by
+$\mathcal O(1,\ldots,1)-\mathcal O$, using all monomials of each indicated
+multidegree as generating sections. Use absolute logarithmic Weil heights
+with the maximum norm \cite{BG}. At every finite place the monomial
+maximum is $1$ by primitivity. At infinity it is the product of the corresponding
+powers of $H,H_j$. The heights are therefore $m\log H-\sum_j\log H_j$ and
+$\log H+\sum_j\log H_j$. Equivalent choices such as the Euclidean norm
+change these heights by $O_m(1)$, absorbed into $C$.
+
+The point field is $\Q$, of discriminant $1$. At each prime the primitive
+pairs reduce to projective points, and reduction lies in the closed subscheme
+exactly when the displayed integer product is divisible by that prime.
+Counting it once even at crossings gives the logarithm of its radical.
+Rearrangement gives \eqref{eq:vojta} away from a fixed proper closed set $Z$.
+On the dense affine chart $U_0=\{y\ne0,\ t_j\ne0\ \forall j\}$ choose a
+nonzero rational polynomial vanishing on $Z\cap U_0$, taking $1$ if empty.
+\end{proof}
+
+\newpage
+\subsection{Moving targets and the exceptional set}\label{sec:rows}
+A primitive row is an integer pair of gcd one, identified with its negative.
+\begin{lemma}\label{lem:row}
+Assume \TV. Fix $\lambda>0$. Suppose $W,P,R'\ge1$ and a primitive
+pair $(x,y)$ of height $H$ satisfy
+\[
+ P,H\le W^2,\qquad H\ge P R' W^\lambda .
+\]
+Then only $O_\lambda(1)$ primitive rows $(\alpha,\beta)$ satisfy
+\[
+ \max(|\alpha|,|\beta|)\le P,\qquad
+ J=\alpha x+\beta y\ne0,\qquad \rad |J|\le R'.
+\]
+\end{lemma}
+\begin{proof}
+Fix an \emph{integer} $m>20+20/\lambda$ and take $G,C$ from
+Lemma~\ref{lem:affine}. Expand $G=\sum_\nu c_\nu(v)U^\nu$ and choose a
+nonzero $c_{\nu_0}$. Let $M_0$ be the maximum of $1$ and the primitive
+heights of its rational roots. We may suppose
+\[
+ W>W_0(\lambda)=\max(1,\exp(C/13),M_0^{1/\lambda}),
+\]
+since otherwise $P\le W^2$ bounds the whole box.
+Thus $H\ge W^\lambda>M_0$, so primitivity implies $xy\ne0$, and
+$G(x/y,\cdot)$ is nonzero. If $\deg_v G=0$, the coefficient is a
+nonzero constant and the set of excluded rational first coordinates is empty.
+
+Remove the at most one row with $\alpha=0$, represented by $(0,1)$.
+The other rows give distinct finite targets $-\beta/\alpha$ by uniqueness
+of reduced fractions up to sign. Call their set $S_{\rm fin}$.
+For any $m$ choices, with repetitions allowed, put $(s_j,t_j)=(-\beta_j,\alpha_j)$.
+These points lie in $U_0$ and $x t_j-y s_j=J_j\ne0$.
+If the specialized polynomial did not vanish, \eqref{eq:vojta},
+$\rad|xy|\le H^2$ and $\rad|uv|\le\rad|u|\rad|v|$
+(the prime sets form a union) would give
+\[
+ m\lambda\log W\le m\log\frac{H}{P R'}
+ \le (2+1/m)\log H+\log P+C
+ \le 7\log W+C,
+\]
+contradicting $m\lambda>20$ and $13\log W>C$.
+Hence $G(x/y,\cdot)$ vanishes on $S_{\rm fin}^m$.
+If $|S_{\rm fin}|>\deg G$ (total degree), fixing all but one coordinate
+would give a univariate polynomial with more roots than its degree.
+It vanishes identically, so we may allow the first coordinate to run over
+all of $\Q$, then the second, and so on. Vanishing on $\Q^m$ forces every
+coefficient to be zero by the same univariate argument, a contradiction.
+\end{proof}
+
+
+\section{Counting fractions at the critical scale}\label{sec:lattice}
+Let $\mathcal F$ consist of the reduced $a/b$ in \eqref{eq:main}, viewed
+modulo $1$. The chosen representatives in $(0,1]$ are distinct, with $1$
+occurring only for $b=1$. Put $\Lambda = B^{1+\eps}R$.
+\begin{lemma}\label{lem:cluster}
+Assume \TV. Uniformly in $\theta\in\R$
+and $\delta\ge \Lambda$,
+\begin{equation}\label{eq:cluster}
+ \#\{w\in\mathcal F:\dist(w-\theta,\Z)\le1/\delta\}\ll_\eps 1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+One may decrease $\eps$ to $\min(\eps,1/2)$ or replace $R>B$ by $B$,
+since $\rad b\le b$. Bounded $B$ is immediate by counting all numerator
+classes. Assume $B\ge4$ and $B^{\eps/2}\ge40$.
+For each hit choose an integral translate $a'/b$ within $1/\delta$ of $\theta$.
+The associated vectors of the lattice
+\[
+ \Gamma=\{(b,\delta(a'-\theta b)):(b,a')\in\Z^2\}
+\]
+have first coordinate $b$, length at most $\sqrt{2}B$ and distinct
+directions, since the slope recovers the translate. With at most one hit there is nothing to prove, so assume at least two.
+
+\paragraph{A reduced basis.}
+The lattice has covolume $\delta$. A shortest nonzero vector $e_1$
+of length $\ell$ exists, since the inverse linear map takes bounded balls
+to bounded sets containing finitely many integer points.
+In fact $\ell\ge1$: a nonzero first coordinate has absolute value at least
+$1$, and zero first coordinate forces length at least $\delta\ge2$.
+The integer coordinates before the linear map are primitive since a common divisor greater than one would give a shorter lattice vector.
+B\'ezout's identity completes them to an oriented unimodular basis.
+Subtract a nearest integer multiple of $e_1$ from the second vector so
+that the resulting $f_0$ has projection along $e_1$ of length at most
+$\ell/2$. For $\rho=|f_0|$,
+\[
+ \ell\le\rho,\qquad
+ (\sqrt3/2)\ell\rho\le\delta\le\ell\rho.
+\]
+Indeed, the squared perpendicular component is at least
+$\rho^2-\ell^2/4$. Some hit is independent of $e_1$ and has perpendicular
+component of length at least $\delta/\ell$, by the nonzero integral
+determinant in lattice coordinates. Hence $\rho\le 2B$.
+
+\paragraph{Balancing the two coordinates.}
+Let $A$ be the first coordinate of $e_1$. It is coprime to the first
+coordinate of $f_0$ since these generate $\Z$. If the latter is even
+take $f_1=f_0+e_1$, otherwise take $f_1=f_0$. Its first coordinate $F$ is
+odd (in the even case $A$ must be odd), $(A,F)=1$ and $|f_1|\le 2\rho$. Choose the least power $d=2^s$
+with $s\in\Z_{\ge0}$ and $d\ge\rho/\ell$. Then
+\[
+ \rho/\ell\le d<2\rho/\ell,\qquad
+ (dA,F)=1,\qquad \rho/5\le H:=\max(d|A|,|F|)\le2\rho.
+\]
+For the upper bound use $|A|\le\ell$. For the lower bound expand
+$\delta=|\det(e_1,f_1)|\le2\rho |A|+\ell |F|\le3\ell H$.
+
+Write each hit as $i e_1+j f_1$ with integer $i,j$. Taking determinants gives
+\[
+ |i|\le 2\sqrt2 B\rho/\delta,\qquad |j|\le\sqrt2 B\ell/\delta,
+ \qquad\max(|i|,d|j|)\le P:=4B/\ell .
+\]
+The nonzero integral rows $(i,dj)$ retain distinct directions since the
+coordinate changes are invertible. At the primitive pair $(x,y)=(dA,F)$
+their values are $dAi+Fdj=db$. Dividing each row by its gcd leaves a
+nonzero value dividing $db$, of radical at most $2R$ since $d$ is dyadic.
+Now $P\ge1$ by any hit and, explicitly,
+\[
+ P=4B/\ell\le4B\le B^2,\qquad H\le2\rho\le4B\le B^2,\qquad
+ \frac{H}{2RP}\ge\frac{\ell\rho}{40BR}\ge
+ \frac{\delta}{40BR}\ge B^{\eps/2}.
+\]
+If $A=0$, primitivity would force $H=1$, already impossible.
+Apply Lemma~\ref{lem:row} with $W=B$, $R'=2R$ and $\lambda=\eps/2$.
+\end{proof}
+
+
+\section{Sampling and applications}
+A closed arc of length $1/N$ lifts to a closed real interval. Divide the
+lift into $\lceil\Lambda/N\rceil$ equal pieces, each covered by an arc of
+radius $1/\Lambda$ about its left endpoint. By \eqref{eq:cluster} each such
+original arc contains at most
+\begin{equation}\label{eq:arcs}
+ L\ll_\eps 1+\Lambda/N
+\end{equation}
+points of $\mathcal F$. This also covers the full circle when $N=1$.
+
+\begin{lemma}[Gallagher sampling]\label{lem:sample}
+If each closed arc of length $1/N$ contains at most $L$ points of
+$\mathcal F$, then
+$\sum_{w\in\mathcal F}|Z_M(w)|^2\le(1+4\pi)NL E$.
+\end{lemma}
+\begin{proof}
+Partition $(0,1]$ into $N$ right-closed, left-open cells of length $1/N$.
+Write $g(w)=e(-Mw)Z_M(w)=\sum_{j=1}^N z_{M+j}e(jw)$.
+For $w,s$ in the closure $I$ of one cell, the fundamental theorem of calculus
+and $|(|g|^2)'|\le2|g||g'|$ give
+\[
+ |g(w)|^2\le |g(s)|^2+\int_I 2|g||g'|.
+\]
+Average over $s$ and use
+$2|g||g'|\le 2\pi N|g|^2+|g'|^2/(2\pi N)$, obtained by squaring
+$\sqrt{2\pi N}|g|-|g'|/\sqrt{2\pi N}$. Summing first within cells and then
+over them gives
+\[
+ \sum_{w\in\mathcal F}|Z_M(w)|^2
+ \le L\left((1+2\pi)N\int_0^1|g|^2+
+             \frac{1}{2\pi N}\int_0^1|g'|^2\right).
+\]
+Endpoints have measure zero, including when $N=1$. Expanding both squares
+and using $\int_0^1 e((j-k)w)\,dw=\mathbf1_{j=k}$ yields
+$\int_0^1|g|^2=E$ and
+$\int_0^1|g'|^2=4\pi^2\sum_{j=1}^N j^2|z_{M+j}|^2\le 4\pi^2N^2 E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rad} and Corollaries~\ref{cor:power}--\ref{cor:poly}]
+Insert \eqref{eq:arcs} into Lemma~\ref{lem:sample} to obtain \eqref{eq:main}.
+For \eqref{eq:power} the moduli $q^h$ are distinct,
+$\rad(q^h)=\rad q\le Q$ and $(a,q^h)=1$ exactly when $(a,q)=1$.
+Use $B=Q^h$, $R=Q$ and precision $\eps/h$.
+For $h$-full $b$, the pairwise coprime prime powers $p^h$ for $p\mid b$
+have product $(\rad b)^h$ dividing $b$. Take $R=B^{1/h}$ in \eqref{eq:main}.
+
+
+Finally let $f=c(X-\xi)^h$ have positive leading coefficient and write
+$\xi=p_0/r_0$ in lowest terms with $r_0\ge1$.
+The polynomial $(r_0 X-p_0)^h$ is primitive by Gauss's lemma.
+As $f\in\Z[X]$, the denominator of the positive rational $c_0=c/r_0^h$
+divides every coefficient of that primitive polynomial. Hence $c_0\in\Z_{>0}$ and
+$f(X)=c_0(r_0 X-p_0)^h$. The $O_f(1)$ inputs with $f(q)\le0$ are omitted
+by definition. For $U=(r_0+|p_0|)Q$ every remaining value satisfies
+\[
+ 1\le f(q)\le c_0 U^h,\qquad
+ \rad f(q)\le(\rad c_0)|r_0q-p_0|\le(\rad c_0) U .
+\]
+Each value occurs at most twice, since the linear factors must be equal
+or, for even $h$, opposite. Thus twice \eqref{eq:main} with $B=c_0 U^h$,
+$R=(\rad c_0)U$ and precision $\eps/h$ gives the asserted bound upon
+division by $E>0$ and passage to the supremum.
+\end{proof}
+
+\paragraph{Effectivity and verification.}
+For rational $\eps>0$ all thresholds can be bounded effectively from the
+outputs of \cite[Theorem~A]{V}. In particular one can bound $M_0$ by
+clearing denominators and using the rational root test, first removing
+any power of $v$. The companion Lean~4 development proves the implication
+from \TV{} to \eqref{eq:main}, \eqref{eq:power}, the $h$-full bound and the
+upper bound in Corollary~\ref{cor:poly}, with the affine hypothesis as an explicit premise and no custom axioms.
+The geometric deduction in \S\ref{sec:geometry} is a paper proof.
+The converse classification uses the separate result of \cite{BCLZ}.
+
+\begingroup
+\small\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}

@@ -1,0 +1,104 @@
+Source scan PASS (24 files, including comments)
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Fresh build with -DwarningAsError=true
+PASS Radical/Numbers.lean
+PASS Radical/Base.lean
+PASS Radical/Grid.lean
+PASS Radical/Domain.lean
+PASS Radical/Magnitude.lean
+PASS Radical/Rows.lean
+PASS Radical/Plane.lean
+PASS Radical/Basis.lean
+PASS Radical/Mark.lean
+PASS Radical/Scale.lean
+PASS Radical/Fractions.lean
+PASS Radical/Cluster.lean
+PASS Radical/Arcs.lean
+PASS Radical/Tones.lean
+PASS Radical/Parseval.lean
+PASS Radical/Variation.lean
+PASS Radical/Sampling.lean
+PASS Radical/Main.lean
+PASS Radical/Powers.lean
+PASS Radical/NormalForm.lean
+PASS Radical/PolyValues.lean
+PASS Radical/Polynomial.lean
+PASS Radical/Audit.lean
+def RadicalSieve.TruncatedVojtaMovingTargets : Prop :=
+∀ (m : ℕ),
+  4 ≤ m →
+    ∃ C F,
+      F ≠ 0 ∧
+        ∀ (x y : ℤ) (s t : Fin m → ℤ),
+          x.gcd y = 1 →
+            x ≠ 0 →
+              y ≠ 0 →
+                (∀ (j : Fin m), (s j).gcd (t j) = 1 ∧ t j ≠ 0 ∧ x * t j - y * s j ≠ 0) →
+                  (MvPolynomial.eval (RadicalSieve.coords (↑x / ↑y) fun j => ↑(s j) / ↑(t j))) F ≠ 0 →
+                    (↑m - 1 / ↑m) * Real.log (RadicalSieve.ht x y) ≤
+                      Real.log ↑(RadicalSieve.rad (x * y * ∏ j, (x * t j - y * s j)).natAbs) +
+                          (1 + 1 / ↑m) * ∑ j, Real.log (RadicalSieve.ht (s j) (t j)) +
+                        C
+RadicalSieve.radical_large_sieve (hV : RadicalSieve.TruncatedVojtaMovingTargets) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (B R : ℝ),
+        2 ≤ B →
+          1 ≤ R →
+            ∀ (M : ℤ) (N : ℕ),
+              0 < N →
+                ∀ (z : ℤ → ℂ),
+                  ∑ b ∈ RadicalSieve.denominators B R, RadicalSieve.modulusSum M N z b ≤
+                    C * (↑N + B ^ (1 + ε) * R) * RadicalSieve.energy M N z
+RadicalSieve.zhao_power_moduli_large_sieve (hV : RadicalSieve.TruncatedVojtaMovingTargets) (h : ℕ) (hh : 1 ≤ h) (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Q : ℝ),
+        2 ≤ Q →
+          ∀ (M : ℤ) (N : ℕ),
+            0 < N →
+              ∀ (z : ℤ → ℂ),
+                ∑ q ∈ RadicalSieve.bases Q,
+                    ∑ a ∈ Finset.Icc 1 (q ^ h) with a.Coprime q, ‖RadicalSieve.signal M N z (↑a / ↑(q ^ h))‖ ^ 2 ≤
+                  C * (↑N + Q ^ (↑h + 1 + ε)) * RadicalSieve.energy M N z
+RadicalSieve.h_full_large_sieve (hV : RadicalSieve.TruncatedVojtaMovingTargets) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (h : ℕ),
+        1 ≤ h →
+          ∀ (B : ℝ),
+            2 ≤ B →
+              ∀ (M : ℤ) (N : ℕ),
+                0 < N →
+                  ∀ (z : ℤ → ℂ),
+                    ∑ b ∈ RadicalSieve.bases B with (RadicalSieve.Full h) b, RadicalSieve.modulusSum M N z b ≤
+                      C * (↑N + B ^ (1 + 1 / ↑h + ε)) * RadicalSieve.energy M N z
+RadicalSieve.linear_power_poly_large_sieve (hV : RadicalSieve.TruncatedVojtaMovingTargets) (h : ℕ) (hh : 2 ≤ h)
+  (f : Polynomial ℤ) (hf : RadicalSieve.Exceptional h f) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (Q : ℝ),
+        2 ≤ Q →
+          ∀ (N : ℕ),
+            0 < N →
+              (∀ (M : ℤ) (z : ℤ → ℂ),
+                  RadicalSieve.polySum f Q M N z ≤ C * (↑N + Q ^ (↑h + 1 + ε)) * RadicalSieve.energy M N z) ∧
+                BddAbove (RadicalSieve.ratios f Q N) ∧ RadicalSieve.delta f Q N ≤ C * (↑N + Q ^ (↑h + 1 + ε))
+'RadicalSieve.TruncatedVojtaMovingTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.affine_interface_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.admissible_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.moving_target_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.critical_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.gallagher_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.signal_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.modulus_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.energy_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.polynomial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.integral_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.Normalized.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.radical_large_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.zhao_power_moduli_large_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.h_full_large_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalSieve.linear_power_poly_large_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Check.lean (16 exact dependency lists, four main theorems)
